@@ -59,9 +59,12 @@ percent(a, pct: string, opts?)
 compare(a, b) // -1 | 0 | 1
 min(...values)
 max(...values)
+allocate(total, weights: readonly (bigint | number)[])
 ```
 
 For example, `mul(toStroops("10"), "1.5")` returns `150000000n`; `percent(toStroops("200"), "2.5")` returns the stroops equivalent of `5` units. Division by zero, negative results, and values above `MAX_STROOPS` throw.
+
+`allocate(total, weights)` splits a `bigint` stroop total proportionally across non-negative integer weights (`bigint` or safe integer `number`) in input order using integer-only Largest Remainder (Hamilton) allocation: each recipient receives `floor(total * weight / sum(weights))`, and any leftover stroops are assigned one per recipient in descending order of exact fractional remainder (`(total * weight) % sum(weights)`), breaking ties by earliest input index so allocations always sum to `total` and zero-weight entries always receive `0n`.
 
 ### Rounding
 
